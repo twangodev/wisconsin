@@ -78,9 +78,9 @@
 	path = content/fa26-soilsci101
 	url = https://github.com/twangodev/fa26-soilsci101
 	branch = main
-[submodule "content/fa26-cs759"]
-	path = content/fa26-cs759
-	url = https://github.com/twangodev/fa26-cs759
+[submodule "content/fa26-ece759"]
+	path = content/fa26-ece759
+	url = https://github.com/twangodev/fa26-ece759
 	branch = main
 [submodule "content/fa24-astron236"]
 	path = content/fa24-astron236
