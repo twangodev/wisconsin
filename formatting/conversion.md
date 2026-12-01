@@ -45,9 +45,10 @@ Mineru emits `<doc>.md` + hash-named `images/` + debug files (`layout.pdf`,
 
 ### Source identification
 
-Use descriptive document titles, authors, lecture dates, and page ranges to
-identify sources. Keep original upload filenames, local filesystem paths, and
-recording export titles out of note titles, frontmatter, body text, and indexes.
+Identify sources by descriptive title, author, lecture date, or page range.
+Follow the [[README#Frontmatter and notes|shared frontmatter and notes format]].
+Keep original upload filenames, local filesystem paths, and recording export
+titles out of note titles, frontmatter, body text, and indexes.
 Remove filename-only `Source:` / `Legacy source:` entries and imported-file
 columns when merging existing material. Conversion filenames belong in scratch
 output, logs, or private import manifests.

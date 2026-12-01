@@ -10,8 +10,10 @@ also follow `formatting/conversion.md`.
    hubs. Apply the shared question and answer format where appropriate.
 3. Add verified wikilinks to related material and an incoming link from its hub
    or the course README. Update all references when moving or merging files.
-4. Keep citations and specific unresolved ambiguities brief. Keep importer
-   narration, source filenames, and processing reports out of filed notes.
+4. Use the shared `sources` and `answer_source` frontmatter when applicable.
+   Put page-wide caveats in `## Notes` and question-specific ones beside the
+   affected content. Keep importer narration, source filenames, and processing
+   reports out of filed notes.
 
 Return the filed content and a brief completion report to the user. Report
 remaining source gaps or validation limits there; processing details belong in

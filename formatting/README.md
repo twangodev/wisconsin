@@ -17,22 +17,51 @@ These rules apply to every course. Content-type specs add only their exceptions.
   adding a note to an existing hub does not require duplicating its link there.
 - When moving or merging a note, update every incoming link and asset reference.
 
-## Writing and sources
+## Writing
 
 - Use one H1, nested headings, tagged code fences, and LaTeX math. Escape literal
-  currency dollars (`\$5`). Keep frontmatter limited to useful metadata; omit
-  unknown dates and empty fields.
+  currency dollars (`\$5`).
 - Preserve substantive source content, assignment requirements, citations,
   credits, licenses, and personal work. Keep submissions and grades identifiable.
-- Keep attribution brief: descriptive title, author, date, or a useful source
-  link. Omit importer narration: conversion tools, API/session diagnostics,
-  extraction history, cleanup claims, and inventories of missing inputs.
-- State specific gaps or ambiguities briefly beside the affected content:
-  "Questions unavailable; see Canvas." Keep actual source errors and corrections
-  distinguishable. Put processing details in private review reports outside the
-  course notes; removing boilerplate does not establish source verification.
 - Keep original upload filenames, local paths, and recording export titles out
   of notes and indexes. Preserve filenames required by coursework and file links.
+
+## Frontmatter and notes
+
+Use flat YAML frontmatter for document-level attribution. Omit unknown or empty
+fields. Start the Markdown body with the title and course content.
+
+```markdown
+---
+title: Fall 2026 Midterm 2
+sources:
+  - https://example.edu/exams/midterm-2
+answer_source: instructor
+---
+
+# Fall 2026 Midterm 2
+
+<!-- Exam instructions and questions go here. -->
+
+## Notes
+
+- The booklet lists 120 minutes. The instructor announced 75 minutes for the sitting.
+```
+
+- `sources` is a list of plain URLs, quoted wikilinks, or quoted citations with
+  the available title, author, and date. Use a list even for one source.
+- `answer_source` is `instructor` for an instructor or course key, `study` for
+  added study solutions, or `mixed` when both appear. Omit it on pages without
+  answers. In a mixed set, identify the source on the individual answers.
+- Add `## Notes` after the main content for page-wide details readers need, such
+  as a conflicting time limit or a missing page. Omit the section when empty.
+  Put corrections and caveats about a single question or figure beside it.
+- Twiki's rendered pages use the Markdown body for visible source links and
+  answer labels. Keep required citations, credits, licenses, and useful source
+  links in the body where readers need them. Use a short link or label in place
+  of a prose introduction that repeats the frontmatter.
+- Keep conversion tools, access diagnostics, extraction history, and cleanup
+  claims in private review reports.
 
 ## Questions and answers
 
@@ -44,8 +73,10 @@ These rules apply to every course. Content-type specs add only their exceptions.
   mixed practice uses neutral headings that do not reveal the technique.
 - Give the result followed by its reasoning inside the answer callout, including
   worked figures. Keep choices unmarked: `- [ ]` or `- **(A)** ...`.
-- Identify instructor answers and study answers once per uniform page; label
-  exceptions locally. State reconstructed prompts and changed assumptions.
+- Use the shared `answer_source` property for the page. Use a short callout label
+  such as `Instructor solution` or `Study solution` when the distinction matters
+  to readers. Identify reconstructed prompts and changed assumptions where they
+  occur.
 - Combine matching questions and keys into one study page. Keep distinct
   assessment versions and personal submissions identifiable; retain personal
   feedback and grades in private records. An awarded score does not verify an answer.

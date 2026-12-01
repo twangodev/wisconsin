@@ -29,9 +29,9 @@ exams/midterm-1/
   only when the instructor permits it. Preserve and link printable renderings.
 - Generated papers carry a brief study-practice label. Distinguish suggested
   timing and points from instructor-specified exam conditions.
-- Preserve meaningful source ambiguities, accepted grading alternatives, and key
-  corrections beside the affected answer. Explain when an accepted alternative
-  differs from the correct result.
+- Put page-wide source ambiguities in `## Notes`. Preserve accepted grading
+  alternatives and key corrections beside the affected answer. Explain when an
+  accepted alternative differs from the correct result.
 - Keep reference sheets and question diagrams accessible. Use a faithful clean
   rendering of a solution-marked diagram only when reconstruction is reliable.
 - After consolidating questions and keys, check question/part counts, answer
