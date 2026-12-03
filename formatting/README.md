@@ -56,10 +56,11 @@ answer_source: instructor
 - Add `## Notes` after the main content for page-wide details readers need, such
   as a conflicting time limit or a missing page. Omit the section when empty.
   Put corrections and caveats about a single question or figure beside it.
-- Twiki's rendered pages use the Markdown body for visible source links and
-  answer labels. Keep required citations, credits, licenses, and useful source
-  links in the body where readers need them. Use a short link or label in place
-  of a prose introduction that repeats the frontmatter.
+- Twiki displays `sources` and other custom frontmatter fields under Properties.
+  Put standalone document attribution in `sources`. Keep required credits,
+  licenses, citations for specific claims, and links used in course instructions
+  where readers need them. Keep answer labels visible where the distinction
+  matters.
 - Keep conversion tools, access diagnostics, extraction history, and cleanup
   claims in private review reports.
 
