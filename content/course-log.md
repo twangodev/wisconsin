@@ -1,3 +1,7 @@
+# Course catalog
+
+## Courses
+
 ### Fall 2026
 
 - [[fa26-cs577/README|COMPSCI 577]] - INTRODUCTION TO ALGORITHMS
@@ -40,5 +44,7 @@
 - [[fa24-asianam160/README|ASIAN AM 160]] - ASIAN AMERICAN HISTORY: MOVEMENT AND DISLOCATION
 - [[fa24-math340/README|MATH 340]] - ELEMENTARY MATRIX AND LINEAR ALGEBRA
 
+### Training
+
 - [[des-inv/README|DES INV]] - DESIGN AND INNOVATION
-	- Received full [[cnc-1]], [[cnc-2]], and [[cnc-3]] certification
+  - Received full [[des-inv/cnc/cnc-1|CNC 1]], [[des-inv/cnc/cnc-2|CNC 2]], and [[des-inv/cnc/cnc-3|CNC 3]] certification

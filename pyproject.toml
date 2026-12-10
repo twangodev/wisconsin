@@ -1,7 +1,7 @@
 [project]
 name = "wisconsin"
 version = "0.1.0"
-description = "Add your description here"
+description = "Course notes and content conversion tools for UW–Madison"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = []

@@ -11,17 +11,16 @@ My course notes from UW–Madison. By [James](https://twango.dev).
 <!-- check-links-ignore-next-line -->
 Browse at [wisconsin.twango.dev](https://wisconsin.twango.dev), or open `content/` in Obsidian.
 
-## Courses
-
-![[course-log]]
+![[course-log#Courses]]
 
 ## Development
 
-The SvelteKit site lives in `site/`; courses are Git submodules in `content/`.
+Run these commands from the repository root. You need read access to the course
+submodules in `content/`.
 
-```bash
-cd site
-bun install
+```sh
+git submodule update --init --recursive
+bun install --frozen-lockfile
 bun run dev
 ```
 

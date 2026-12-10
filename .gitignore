@@ -8,6 +8,9 @@ replit.nix
 
 .idea/
 .venv/
+/.history-backups/
+/.worktrees/
+/.claude/worktrees/
 
 .twiki/
 

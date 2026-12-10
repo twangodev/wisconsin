@@ -5,6 +5,7 @@ This repository owns course content, publication policies, site branding, and
 Cloudflare resource configuration in `twiki.config.json`.
 
 ```sh
+git submodule update --init --recursive
 bun install --frozen-lockfile
 bun run dev
 bun run check:links
@@ -12,16 +13,18 @@ bun run build
 bun run preview
 ```
 
-Use Bun 1.4+ and Node 22.12+. Worksheet previews also need R, knitr, and car when
-verified cached previews are unavailable. Engine state, build outputs, and caches
-are generated under `.twiki/`; source notes and submodule pointers stay unchanged.
+Run these commands from the repository root. Use Bun 1.4+ and Node 22.12+, with
+read access to the course submodules. The link check uses Lychee 0.24.2 from
+`PATH` or the `LYCHEE` environment variable. Worksheet previews also need R,
+knitr, and car when verified cached previews are unavailable. Twiki generates
+engine state, build outputs, and caches under `build/twiki/`.
 
 `bun run deploy` uploads the existing Cloudflare build using environment-provided
 credentials. GitHub Actions validates content links independently of building and
 deploying the notes; link failures do not block deployment. Engine unit tests and
 type checks belong in `twangodev/twiki`.
-The engine dependency is pinned to an exact npm version; update it deliberately and
-validate the resulting publication before deploying.
+When updating the pinned Twiki dependency, update the builder image in the GitHub
+workflow to match and validate the resulting publication before deploying.
 
 The content homepage remains `content/index.md`. Commit course edits in their
 submodule before updating this repository's pointer.
