@@ -42,7 +42,7 @@ jobs:
       group: svelte-build-and-deploy-${{ github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-24.04
-    container: ghcr.io/twangodev/twiki-builder:v0.14.1
+    container: ghcr.io/twangodev/twiki-builder:v0.15.0
     timeout-minutes: 40
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'validation' }}
