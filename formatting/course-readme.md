@@ -48,9 +48,10 @@ fields. Move useful links from an older homepage into a section or course
 details before removing its manual directory. Keep existing links and heading
 targets working.
 
-By default, `publish.yaml` includes only the course's root `README.md`. Preserve
-any reviewed exceptions. Adding a section never authorizes publication of its
-contents. Check the full view and the public view after changing access.
+Most courses list only the root `README.md` in `publish.yaml`. Check the
+course's actual policy and preserve reviewed exceptions. Without a policy,
+Twiki keeps the course private. Adding a section leaves access unchanged.
+Check the full view and the public view after changing access.
 
 List each course once in the catalog under its semester, newest semester first.
 Keep training without a semester separate.

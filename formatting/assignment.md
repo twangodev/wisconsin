@@ -17,5 +17,6 @@ p05/
 - Keep the assignment specification faithful to its requirements. Student code,
   personal submissions, reflections, and solution notes remain distinct from it.
 - Preserve runnable worksheets, datasets, required filenames, and starter code.
-- Link assignments to the relevant lectures and from their category hub or
-  course README.
+- Link each assignment from its category hub. Use a numeric `section` on the
+  hub or a standalone project to list it on the [[course-readme|course homepage]].
+  Link to relevant lectures beside the task or concept they explain.

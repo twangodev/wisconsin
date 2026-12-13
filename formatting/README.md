@@ -24,9 +24,9 @@ These rules apply to every course. Content-type specs add only their exceptions.
 ## Writing
 
 - The rendered page has one H1. Twiki supplies it from `title` on generated
-  indexes and numbered lectures. Ordinary notes can keep a matching H1.
-  Use nested headings, tagged code fences, and LaTeX math. Escape literal
-  currency dollars (`\$5`).
+  indexes and numbered lectures. An ordinary note can keep its original H1
+  when the section link uses a shorter `title`. Use nested headings, tagged
+  code fences, and LaTeX math. Escape dollar signs in prices (`\$5`).
 - Walk the reader through the reasoning in plain language. Show why a step
   works, especially where a choice or assumption changes the result. Use
   `> [!info] Definition` for a key definition, `> [!example]` for a worked

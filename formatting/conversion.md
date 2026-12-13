@@ -72,7 +72,9 @@ identify it as inferred without reproducing the filename.
 3. Fix OCR artifacts: tag untagged ` ```txt ` fences with the real language,
    rejoin split ligatures ("fi ve"), convert `●`/`○` glyphs to `-` lists,
    repair flat heading hierarchy.
-4. Wire it into the graph: link from the course README and related notes.
+4. Check that the new note is reachable from the [[course-readme|course homepage]].
+   Give numbered lectures their [[lecture|lecture metadata]]. Link other notes
+   from their collection hub and add useful cross-links where the topic comes up.
 5. Review against the original, then delete the binary.
 
 ### Review acceptance
