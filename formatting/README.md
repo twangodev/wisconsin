@@ -12,15 +12,25 @@ These rules apply to every course. Content-type specs add only their exceptions.
 - Keep course numbering and required code layouts. Figures belong in the
   containing directory's `assets/`, named `<note>-figNN.<ext>`; use course-level
   assets only for genuinely shared figures.
-- The course README links category hubs or individual notes. Hubs list their
-  contents in course order. Every note must be reachable from the README;
-  adding a note to an existing hub does not require duplicating its link there.
+- Twiki builds each [[course-readme|course homepage]] and numbered
+  [[lecture|lecture table]] from frontmatter. These links count toward
+  reachability. Keep every note reachable from its course homepage through
+  generated sections, collection hubs, or links in the text.
+- Keep course order and original gaps. Give collections such as labs, modules,
+  and weekly outlines their own hubs. A schedule or a table connecting practice
+  problems to their readings can explain how to use a collection.
 - When moving or merging a note, update every incoming link and asset reference.
 
 ## Writing
 
-- Use one H1, nested headings, tagged code fences, and LaTeX math. Escape literal
+- The rendered page has one H1. Twiki supplies it from `title` on generated
+  indexes and numbered lectures. Ordinary notes can keep a matching H1.
+  Use nested headings, tagged code fences, and LaTeX math. Escape literal
   currency dollars (`\$5`).
+- Walk the reader through the reasoning in plain language. Show why a step
+  works, especially where a choice or assumption changes the result. Use
+  `> [!info] Definition` for a key definition, `> [!example]` for a worked
+  example, and `> [!warning]` for a pitfall. Give each box a specific title.
 - Preserve substantive source content, assignment requirements, citations,
   credits, licenses, and personal work. Keep submissions and grades identifiable.
 - Keep original upload filenames, local paths, and recording export titles out
@@ -28,12 +38,16 @@ These rules apply to every course. Content-type specs add only their exceptions.
 
 ## Frontmatter and notes
 
-Use flat YAML frontmatter for document-level attribution. Omit unknown or empty
-fields. Start the Markdown body with the title and course content.
+Use flat YAML frontmatter for the title, recap, and document-level attribution.
+Omit unknown or empty fields. Add a short plain-text `description` to authored
+notes. Twiki shows it in small type under the title and uses it on generated
+indexes. Help readers choose the note without giving away a practice answer.
+Start the body with the material itself.
 
 ```markdown
 ---
 title: Fall 2026 Midterm 2
+description: "Try the midterm one problem at a time, then open the instructor's solution to check your reasoning."
 sources:
   - https://example.edu/exams/midterm-2
 answer_source: instructor
@@ -56,11 +70,10 @@ answer_source: instructor
 - Add `## Notes` after the main content for page-wide details readers need, such
   as a conflicting time limit or a missing page. Omit the section when empty.
   Put corrections and caveats about a single question or figure beside it.
-- Twiki displays `sources` and other custom frontmatter fields under Properties.
-  Put standalone document attribution in `sources`. Keep required credits,
-  licenses, citations for specific claims, and links used in course instructions
-  where readers need them. Keep answer labels visible where the distinction
-  matters.
+- Twiki displays `sources` at the bottom of the note. Put standalone document
+  attribution there. Keep required credits, licenses, specific citations, and
+  links in course instructions where readers need them. Keep answer labels
+  visible where the distinction matters.
 - Keep conversion tools, access diagnostics, extraction history, and cleanup
   claims in private review reports.
 
@@ -87,8 +100,11 @@ answer_source: instructor
 - Use wikilinks for local notes and figures, Markdown links for external sources.
   Qualify ambiguous targets and all `index` links with the course path, such as
   `[[fa26-cs577/lectures/index|Lectures]]`.
-- Link related lectures, assignments, readings, and exams where the connection
-  helps studying. Link to a heading or embed a section when reusing an explanation.
+- Put useful links in the paragraph, exercise, or example where they help.
+  Link to a heading or embed a section when reusing an explanation. Skip
+  navigation strips, previous and next links, separate related-material lists,
+  and handwritten tables of contents within notes. Twiki supplies page
+  navigation and the heading outline. Keep original source contents and indexes.
 - Verify actual destinations, including headings and figures. Preserve useful
   external links until a verified local equivalent exists.
 

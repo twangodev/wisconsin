@@ -8,9 +8,13 @@ also follow `formatting/conversion.md`.
    changed equations, questions, choices, and diagrams against the source.
 2. File single documents as named Markdown files. Use `index.md` for collection
    hubs. Apply the shared question and answer format where appropriate.
-3. Add verified wikilinks to related material and an incoming link from its hub
-   or the course README. Update all references when moving or merging files.
-4. Use the shared `sources` and `answer_source` frontmatter when applicable.
+3. Link related material where it helps explain the topic. Check that the
+   course homepage reaches the new note. For a new section, set `section` on
+   its destination. For a numbered lecture, set `type: lecture`, `number`, and
+   topic tags. Twiki generates both lists. Use ordinary hub links for other
+   collections. Update incoming links when moving or merging files.
+4. Give authored notes a short `description` for the recap. Use the shared
+   `sources` and `answer_source` frontmatter when applicable.
    Put page-wide caveats in `## Notes` and question-specific ones beside the
    affected content. Keep importer narration, source filenames, and processing
    reports out of filed notes.

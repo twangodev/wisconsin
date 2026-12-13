@@ -1,26 +1,56 @@
-# Course README
+# Course homepage
 
-Follow the [[README|general formatting standard]]. `README.md` at the course root
-is the course's Map of Content: every note should be reachable through it.
+Follow the [[README|general formatting standard]]. The course's `README.md`
+is the starting point for every note. Twiki builds the section list on the site.
+A typical homepage contains only this frontmatter.
 
-## Sections, in order
+```yaml
+---
+title: "CS 571: Building User Interfaces"
+layout: course
+term: Spring 2026
+---
+```
 
-1. YAML `title` and matching single H1: `<DEPT NNN>: <Course Title>`.
-   Set `description` to the short introduction for search metadata.
-2. Term and institution: `Spring 2026 · UW–Madison`.
-3. A short, independently written description.
-4. **Topics** — a few broad concepts, not copied syllabus prose.
-5. **Notes** — wikilinks to existing hubs and material.
-6. **Resources** — official course pages and external references.
+Use the official course title. Leave out `term` for training without a semester.
+Keep any required attribution, license notice, or other mandatory credit visible.
 
-Omit unknown information and empty sections. Keep required source attribution
-and license notices on the page.
+## Choosing sections
 
-Landing pages are public. Keep schedules, grading, copied policies, and personal
-information in a linked, private `course-details.md`. Preserve the existing full
-index there when condensing an older landing page. Unless a course has a broader
-reviewed publication policy, its `publish.yaml` includes only `README.md`, not
-nested project READMEs or course details.
+Give each section's destination a short title, a unique positive integer
+`section`, and a one-sentence `description`. Lower numbers appear first.
+Twiki finds marked pages at any depth in the course, including standalone
+notes and nested collection hubs. Readers see descriptions for pages they can
+open. An example homework hub starts like this.
 
-Link category hubs here and maintain their contents when filing new notes. Add
-direct links for material without a hub; avoid duplicating the hub's full catalog.
+```markdown
+---
+title: Homework
+section: 2
+description: "Match each assignment to its lectures, due date, and submission instructions."
+---
+
+# Homework
+```
+
+Start with the material students return to most often. Use a
+[[lecture|generated lecture table]] for numbered lectures. Keep units, weeks,
+performances, and labs recognizable in courses organized around them. Group
+related assignments under a shared hub. Keep deadlines, readings, and
+instructions next to the items they describe.
+
+## Access and links
+
+Course homepages are public. Keep schedules, grades, policies, and personal
+material on the appropriate private pages. The site's locked outlines expose
+titles, headings, and topic tags. Keep personal information out of those
+fields. Move useful links from an older homepage into a section or course
+details before removing its manual directory. Keep existing links and heading
+targets working.
+
+By default, `publish.yaml` includes only the course's root `README.md`. Preserve
+any reviewed exceptions. Adding a section never authorizes publication of its
+contents. Check the full view and the public view after changing access.
+
+List each course once in the catalog under its semester, newest semester first.
+Keep training without a semester separate.
