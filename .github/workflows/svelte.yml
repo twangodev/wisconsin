@@ -37,51 +37,77 @@ jobs:
           token: ${{ secrets.PAT_TOKEN || github.token }}
 
   build:
-    name: Build and deploy
-    concurrency:
+    name: Build
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    concurrency: &build-concurrency
       group: svelte-build-and-deploy-${{ github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-24.04
-    container: ghcr.io/twangodev/twiki-builder:v0.16.2
+    container: &builder ghcr.io/twangodev/twiki-builder:v0.16.2
     timeout-minutes: 40
-    environment:
-      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'validation' }}
     steps:
-      - run: git config --global submodule.fetchJobs 8
-      - uses: actions/checkout@v7
+      - &parallel-checkout
+        run: git config --global submodule.fetchJobs 8
+      - &checkout
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: recursive
           token: ${{ secrets.PAT_TOKEN || github.token }}
-      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE/*"
-      - uses: actions/cache@v6
+      - &trust-workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - &trust-submodules
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE/*"
+      - &bun-cache
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: twiki-bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
           restore-keys: twiki-bun-${{ runner.os }}-${{ runner.arch }}-
-      - run: bun install --frozen-lockfile
-      - name: Restore encrypted compiler data
+      - &install
+        run: bun install --frozen-lockfile
+      - &restore-compiler-cache
+        name: Restore encrypted compiler data
         id: compiler-cache
         uses: actions/cache/restore@v6
         with:
           path: build/twiki/site/build/generated/compiler-cache.gpg
           key: twiki-compiler-encrypted-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'twiki.config.json') }}-${{ github.sha }}
           restore-keys: twiki-compiler-encrypted-v2-${{ runner.os }}-${{ runner.arch }}-
-      - name: Decrypt compiler data
+      - &decrypt-compiler-cache
+        name: Decrypt compiler data
         env: &cache-encryption
           BUILD_CACHE_KEY: ${{ secrets.BUILD_CACHE_KEY }}
         run: bun run twiki cache restore
-      - run: bun run build
+      - &build
+        run: bun run build
+
+  deploy:
+    name: Build and deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    concurrency: *build-concurrency
+    runs-on: ubuntu-24.04
+    container: *builder
+    timeout-minutes: 40
+    environment: production
+    steps:
+      - *parallel-checkout
+      - *checkout
+      - *trust-workspace
+      - *trust-submodules
+      - *bun-cache
+      - *install
+      - *restore-compiler-cache
+      - *decrypt-compiler-cache
+      - *build
       - name: Deploy Worker and content
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: bun run deploy --migrate
       - name: Encrypt compiler cache
         id: encrypted-cache
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.compiler-cache.outputs.cache-hit != 'true'
+        if: steps.compiler-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         env: *cache-encryption
         run: bun run twiki cache save
