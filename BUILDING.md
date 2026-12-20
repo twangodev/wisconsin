@@ -28,3 +28,19 @@ workflow to match and validate the resulting publication before deploying.
 
 The content homepage remains `content/index.md`. Commit course edits in their
 submodule before updating this repository's pointer.
+
+## Python workspace
+
+Local [document conversion](formatting/conversion.md) and six CS 544 and CS 639
+projects share the root `uv.lock`. Initialize the course submodules before
+updating dependencies. Run uv from the repository root on Linux with Python
+3.13. The site build does not install the Python workspace.
+
+```sh
+uv lock --check
+uv audit --locked
+```
+
+CI checks the lockfile after the recursive checkout alongside link validation.
+When upgrading MinerU, test a PDF and a batch on CUDA before committing the
+updated lockfile. The `full` extra supplies vLLM for both workflows.

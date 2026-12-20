@@ -29,19 +29,50 @@ binary is deleted. Two exceptions:
 
 ## Tools
 
-- For a persistent audio CLI install: `uv tool install cohere-transcribe-cli`,
-  then run `cohere recording.m4a -o recording.txt`.
-- `uv run mineru -p <input> -o /tmp/<scratch> -l en`
-- Batches: start `uv run mineru-vllm-server` once, add
-  `-b hybrid-http-client -u http://127.0.0.1:<port>` to each run. One server
-  shared by all agents; kill it when done.
-- Same-named inputs (`p01/spec.pdf`, `p02/spec.pdf`) must be staged with
-  unique names first.
+For a persistent audio CLI install, run `uv tool install cohere-transcribe-cli`,
+then `cohere recording.m4a -o recording.txt`.
+
+### Local PDF conversion
+
+Run MinerU Kit from the repository root with the course submodules initialized.
+If the existing `.venv` contains unrelated tools, set `UV_PROJECT_ENVIRONMENT`
+to a separate directory outside the checkout before running uv.
+
+```sh
+export MINERU_DEVICE_MODE=cuda MINERU_MODEL_SMALL_BACKEND=torch MINERU_MODEL_VLM_ENGINE=vllm
+uv run --locked python -c 'import torch; print(torch.cuda.get_device_name())'
+uv run --locked mineru-kit parse input.pdf -f zip -o /tmp/input.zip
+```
+
+Use `-p 1-10` to select pages. Each ZIP contains `markdown.md` and its own
+`images/` directory. Extract each archive separately and give same-named
+inputs unique stems before batching.
+
+For repeated batches, share one vLLM server on a trusted machine. Starting
+two engines on the same GPU at once can disrupt memory profiling. Wait for
+any standalone conversion to finish, then start the server in the same shell
+as the CUDA settings above. Keep it on loopback and use a fresh session key.
+
+```sh
+export MINERU_MODEL_VLM_API_KEY="$(openssl rand -hex 32)"
+VLLM_API_KEY="$MINERU_MODEL_VLM_API_KEY" VLLM_HOST_IP=127.0.0.1 \
+  uv run --locked mineru-kit vlm-server --engine vllm --host 127.0.0.1 --port 30000 --allowed-origins '[]' &
+server_pid=$!
+```
+
+Wait for `Application startup complete`. Point each batch at the local server
+and stop it after the last batch.
+
+```sh
+MINERU_MODEL_VLM_SERVER_URL=http://127.0.0.1:30000 \
+  uv run --locked mineru-kit parse first.pdf second.pdf -f zip -o /tmp/batch/
+kill "$server_pid"
+unset MINERU_MODEL_VLM_API_KEY
+```
 
 ## From raw output to filed content
 
-Mineru emits `<doc>.md` + hash-named `images/` + debug files (`layout.pdf`,
-`origin.pdf`, `*.json`). Keep only the markdown and the figures it references.
+Keep only the Markdown and the figures it references from each archive.
 
 ### Source identification
 

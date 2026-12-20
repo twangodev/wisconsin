@@ -1,5 +1,5 @@
-name: Validate content links
-description: Check the current notes for wikilink conventions and broken destinations.
+name: Validate the workspace and content links
+description: Check the Python lockfile, wikilink conventions, and link destinations.
 
 inputs:
   token:
@@ -18,6 +18,14 @@ runs:
         fetch-depth: 1
         submodules: recursive
         token: ${{ inputs.token }}
+        persist-credentials: false
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: "0.14.0"
+        enable-cache: false
+    - name: Check the lockfile against all course projects
+      shell: bash
+      run: uv lock --check
     - uses: oven-sh/setup-bun@v2
       with:
         bun-version: "1.4.2"

@@ -21,6 +21,6 @@ members = [
 
 [dependency-groups]
 dev = [
-    "mineru[pipeline,vllm,vlm]>=3.2.3",
+    "mineru[full]==4.4.6",
     "ruff>=0.15.5",
 ]
