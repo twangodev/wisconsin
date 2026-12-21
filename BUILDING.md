@@ -31,25 +31,28 @@ submodule before updating this repository's pointer.
 
 ## Python projects
 
-Run uv from the repository root on Linux with Python 3.13. CI checks the
-conversion lockfile before fetching course submodules and the coursework
-lockfile afterward. The site build installs neither Python environment.
+Run uv from the repository root. The coursework workspace uses Python 3.13
+and shares `uv.lock` across six CS 544 and CS 639 projects and Ruff. Initialize
+those course submodules before checking or updating the root lockfile.
 
-The root workspace shares `uv.lock` across six CS 544 and CS 639 projects and
-Ruff. Initialize the course submodules before checking or updating this lockfile.
+[PDF conversion](formatting/conversion.md#local-pdf-conversion) runs on Linux
+x86-64 without course submodules. MinerU uses Python 3.13 and the `torch` extra.
+The local vLLM server uses Python 3.11 so it can install a patched setuptools
+version. Each project has its own lockfile and virtual environment.
 
 ```sh
 uv lock --check
 uv audit --locked
-```
-
-[PDF conversion](formatting/conversion.md#local-pdf-conversion) uses its own
-`tools/conversion/uv.lock` and works without the course submodules.
-
-```sh
 uv lock --project tools/conversion --check
 uv audit --project tools/conversion --locked
+uv lock --project tools/inference --check
+uv audit --project tools/inference --locked
 ```
 
-When upgrading MinerU, test a PDF and a batch on CUDA before committing the
-updated conversion lockfile. The `full` extra supplies vLLM for both workflows.
+CI checks and audits all three projects on pushes to main, pull requests,
+manual runs, and weekly. Audits run independently of link caching and deployment.
+Scheduled runs only audit Python. Building the site installs no Python project.
+
+When upgrading either tool, keep `mineru-vl-utils` compatible across both
+environments. Before committing, test a single PDF and a batch on CUDA.
+Compare equations, tables, and linked figures against the original documents.

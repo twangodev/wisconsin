@@ -1,5 +1,5 @@
-name: Validate Python projects and content links
-description: Check the coursework and conversion lockfiles, wikilink conventions, and link destinations.
+name: Validate content links
+description: Check wikilink conventions and link destinations.
 
 inputs:
   token:
@@ -9,13 +9,6 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      with:
-        version: "0.14.0"
-        enable-cache: false
-    - name: Check the conversion lockfile without course submodules
-      shell: bash
-      run: uv lock --project tools/conversion --check
     - name: Configure parallel course checkout
       shell: bash
       run: git config --global submodule.fetchJobs 8
@@ -26,9 +19,6 @@ runs:
         submodules: recursive
         token: ${{ inputs.token }}
         persist-credentials: false
-    - name: Check the lockfile against all course projects
-      shell: bash
-      run: uv lock --check
     - uses: oven-sh/setup-bun@v2
       with:
         bun-version: "1.4.2"

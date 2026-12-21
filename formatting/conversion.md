@@ -34,44 +34,26 @@ then `cohere recording.m4a -o recording.txt`.
 
 ### Local PDF conversion
 
-Run MinerU Kit from the repository root. The standalone `tools/conversion`
-project has its own `uv.lock` and works without the course submodules.
-Leave `UV_PROJECT_ENVIRONMENT` unset so uv uses `tools/conversion/.venv`
-and leaves the root `.venv` untouched.
+Run `tools/convert` from the repository root on Linux x86-64 with uv and an
+NVIDIA GPU. The first run installs the locked dependencies, downloads model
+weights, and may spend several minutes compiling GPU kernels. Course submodules
+are optional. The command checks CUDA, starts a local vLLM server for MinerU,
+and shuts it down after the last file.
 
 ```sh
-export MINERU_DEVICE_MODE=cuda MINERU_MODEL_SMALL_BACKEND=torch MINERU_MODEL_VLM_ENGINE=vllm
-uv run --project tools/conversion --locked python -c 'import torch; print(torch.cuda.get_device_name())'
-uv run --project tools/conversion --locked mineru-kit parse input.pdf -f zip -o /tmp/input.zip
+tools/convert input.pdf -o /tmp/input.zip
+tools/convert input.pdf -p 1-10 -o /tmp/first-pages.zip
+tools/convert first.pdf second.pdf -o /tmp/batch/
 ```
 
-Use `-p 1-10` to select pages. For scratch files inside the checkout, use
-`tools/conversion/output/`, which Git ignores. Each ZIP contains `markdown.md`
-and its own `images/` directory. Extract each archive separately and give
-same-named inputs unique stems before batching.
+Batch files together to share startup time. Give same-named inputs unique
+stems and run one batch per GPU at a time. Use a trusted machine. The server
+binds to loopback and uses a fresh API key for each run.
 
-For repeated batches, share one vLLM server on a trusted machine. Starting
-two engines on the same GPU at once can disrupt memory profiling. Wait for
-any standalone conversion to finish, then start the server in the same shell
-as the CUDA settings above. Keep it on loopback and use a fresh session key.
-
-```sh
-export MINERU_MODEL_VLM_API_KEY="$(openssl rand -hex 32)"
-VLLM_API_KEY="$MINERU_MODEL_VLM_API_KEY" VLLM_HOST_IP=127.0.0.1 \
-  uv run --project tools/conversion --locked mineru-kit vlm-server \
-    --engine vllm --host 127.0.0.1 --port 30000 --allowed-origins '[]' &
-server_pid=$!
-```
-
-Wait for `Application startup complete`. Point each batch at the local server
-and stop it after the last batch.
-
-```sh
-MINERU_MODEL_VLM_SERVER_URL=http://127.0.0.1:30000 \
-  uv run --project tools/conversion --locked mineru-kit parse first.pdf second.pdf -f zip -o /tmp/batch/
-kill "$server_pid"
-unset MINERU_MODEL_VLM_API_KEY
-```
+ZIP is the default. Extract each archive separately to keep `markdown.md`
+with its referenced figures. Use `-f markdown` for text alone or
+`--tier advanced` for more detailed parsing. For scratch files inside the
+checkout, use `tools/conversion/output/`, which Git ignores.
 
 ## From raw output to filed content
 

@@ -51,9 +51,10 @@ Binaries get converted to markdown, reviewed, deleted — see
 Claude-read) and the full pipeline. Skip binaries course code uses (jars,
 datasets, sprites).
 
-Run MinerU from the repository root with
-`uv run --project tools/conversion --locked mineru-kit`. Keep its dependencies
-and lockfile in that project, separate from coursework.
+Run `tools/convert input.pdf -o /tmp/input.zip` from the repository root.
+Pass multiple inputs and an output directory to share one local GPU server.
+Keep MinerU in `tools/conversion` and vLLM in `tools/inference`. Each has its
+own Python version and lockfile, independent of coursework.
 
 Use the NVIDIA GPU by default for MinerU and other local conversion tools that
 support GPU acceleration. Verify CUDA access and select `cuda` explicitly where

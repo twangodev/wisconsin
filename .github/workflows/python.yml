@@ -1,0 +1,39 @@
+name: Python dependencies
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit Python (${{ matrix.project }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ['.', tools/conversion, tools/inference]
+    steps:
+      - name: Limit checkout to the courses in the Python workspace
+        if: matrix.project == '.'
+        run: git config --global --add submodule.active content/sp26-cs544 && git config --global --add submodule.active content/sp26-cs639
+      - uses: actions/checkout@v7
+        with:
+          submodules: ${{ matrix.project == '.' }}
+          token: ${{ matrix.project == '.' && secrets.PAT_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Check lockfile
+        run: uv lock --project ${{ matrix.project }} --check
+      - name: Check for known vulnerabilities
+        run: uv audit --project ${{ matrix.project }} --locked

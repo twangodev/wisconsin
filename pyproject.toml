@@ -10,7 +10,7 @@ dependencies = []
 environments = ["sys_platform == 'linux'"]
 
 [tool.uv.workspace]
-exclude = ["tools/conversion"]
+exclude = ["tools/conversion", "tools/inference"]
 members = [
     "content/sp26-cs639",
     "content/sp26-cs544/p2",
