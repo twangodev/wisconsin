@@ -1,7 +1,7 @@
 [project]
 name = "wisconsin"
 version = "0.1.0"
-description = "Course notes and content conversion tools for UW–Madison"
+description = "Python coursework for UW–Madison"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = []
@@ -10,6 +10,7 @@ dependencies = []
 environments = ["sys_platform == 'linux'"]
 
 [tool.uv.workspace]
+exclude = ["tools/conversion"]
 members = [
     "content/sp26-cs639",
     "content/sp26-cs544/p2",
@@ -20,7 +21,4 @@ members = [
 ]
 
 [dependency-groups]
-dev = [
-    "mineru[full]==4.4.6",
-    "ruff>=0.15.5",
-]
+dev = ["ruff>=0.15.5"]

@@ -29,18 +29,27 @@ workflow to match and validate the resulting publication before deploying.
 The content homepage remains `content/index.md`. Commit course edits in their
 submodule before updating this repository's pointer.
 
-## Python workspace
+## Python projects
 
-Local [document conversion](formatting/conversion.md) and six CS 544 and CS 639
-projects share the root `uv.lock`. Initialize the course submodules before
-updating dependencies. Run uv from the repository root on Linux with Python
-3.13. The site build does not install the Python workspace.
+Run uv from the repository root on Linux with Python 3.13. CI checks the
+conversion lockfile before fetching course submodules and the coursework
+lockfile afterward. The site build installs neither Python environment.
+
+The root workspace shares `uv.lock` across six CS 544 and CS 639 projects and
+Ruff. Initialize the course submodules before checking or updating this lockfile.
 
 ```sh
 uv lock --check
 uv audit --locked
 ```
 
-CI checks the lockfile after the recursive checkout alongside link validation.
+[PDF conversion](formatting/conversion.md#local-pdf-conversion) uses its own
+`tools/conversion/uv.lock` and works without the course submodules.
+
+```sh
+uv lock --project tools/conversion --check
+uv audit --project tools/conversion --locked
+```
+
 When upgrading MinerU, test a PDF and a batch on CUDA before committing the
-updated lockfile. The `full` extra supplies vLLM for both workflows.
+updated conversion lockfile. The `full` extra supplies vLLM for both workflows.

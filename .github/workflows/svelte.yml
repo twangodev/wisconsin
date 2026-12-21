@@ -24,13 +24,13 @@ jobs:
       - name: Identify the complete content snapshot
         id: content
         run: echo "tree=$(git rev-parse HEAD:content)" >> "$GITHUB_OUTPUT"
-      - name: Reuse successful workspace and link validation
+      - name: Reuse successful Python and link validation
         id: validation-cache
         uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/twiki-validation/links
-          key: twiki-links-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'package.json', 'twiki.config.json', 'pyproject.toml', 'uv.lock', '.python-version', '.gitmodules', '.github/workflows/svelte.yml', '.github/actions/**', '.github/scripts/**') }}-${{ steps.content.outputs.tree }}
-      - name: Validate the Python lockfile and content links
+          key: twiki-links-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'package.json', 'twiki.config.json', 'pyproject.toml', 'uv.lock', 'tools/conversion/pyproject.toml', 'tools/conversion/uv.lock', '.python-version', '.gitmodules', '.github/workflows/svelte.yml', '.github/actions/**', '.github/scripts/**') }}-${{ steps.content.outputs.tree }}
+      - name: Validate the Python lockfiles and content links
         if: steps.validation-cache.outputs.cache-hit != 'true'
         uses: ./.github/actions/validate
         with:

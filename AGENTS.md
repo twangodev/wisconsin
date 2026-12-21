@@ -51,6 +51,10 @@ Binaries get converted to markdown, reviewed, deleted — see
 Claude-read) and the full pipeline. Skip binaries course code uses (jars,
 datasets, sprites).
 
+Run MinerU from the repository root with
+`uv run --project tools/conversion --locked mineru-kit`. Keep its dependencies
+and lockfile in that project, separate from coursework.
+
 Use the NVIDIA GPU by default for MinerU and other local conversion tools that
 support GPU acceleration. Verify CUDA access and select `cuda` explicitly where
 supported (`MINERU_DEVICE_MODE=cuda` for MinerU). If the sandbox blocks GPU access,

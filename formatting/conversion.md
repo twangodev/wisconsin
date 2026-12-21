@@ -34,19 +34,21 @@ then `cohere recording.m4a -o recording.txt`.
 
 ### Local PDF conversion
 
-Run MinerU Kit from the repository root with the course submodules initialized.
-If the existing `.venv` contains unrelated tools, set `UV_PROJECT_ENVIRONMENT`
-to a separate directory outside the checkout before running uv.
+Run MinerU Kit from the repository root. The standalone `tools/conversion`
+project has its own `uv.lock` and works without the course submodules.
+Leave `UV_PROJECT_ENVIRONMENT` unset so uv uses `tools/conversion/.venv`
+and leaves the root `.venv` untouched.
 
 ```sh
 export MINERU_DEVICE_MODE=cuda MINERU_MODEL_SMALL_BACKEND=torch MINERU_MODEL_VLM_ENGINE=vllm
-uv run --locked python -c 'import torch; print(torch.cuda.get_device_name())'
-uv run --locked mineru-kit parse input.pdf -f zip -o /tmp/input.zip
+uv run --project tools/conversion --locked python -c 'import torch; print(torch.cuda.get_device_name())'
+uv run --project tools/conversion --locked mineru-kit parse input.pdf -f zip -o /tmp/input.zip
 ```
 
-Use `-p 1-10` to select pages. Each ZIP contains `markdown.md` and its own
-`images/` directory. Extract each archive separately and give same-named
-inputs unique stems before batching.
+Use `-p 1-10` to select pages. For scratch files inside the checkout, use
+`tools/conversion/output/`, which Git ignores. Each ZIP contains `markdown.md`
+and its own `images/` directory. Extract each archive separately and give
+same-named inputs unique stems before batching.
 
 For repeated batches, share one vLLM server on a trusted machine. Starting
 two engines on the same GPU at once can disrupt memory profiling. Wait for
@@ -56,7 +58,8 @@ as the CUDA settings above. Keep it on loopback and use a fresh session key.
 ```sh
 export MINERU_MODEL_VLM_API_KEY="$(openssl rand -hex 32)"
 VLLM_API_KEY="$MINERU_MODEL_VLM_API_KEY" VLLM_HOST_IP=127.0.0.1 \
-  uv run --locked mineru-kit vlm-server --engine vllm --host 127.0.0.1 --port 30000 --allowed-origins '[]' &
+  uv run --project tools/conversion --locked mineru-kit vlm-server \
+    --engine vllm --host 127.0.0.1 --port 30000 --allowed-origins '[]' &
 server_pid=$!
 ```
 
@@ -65,7 +68,7 @@ and stop it after the last batch.
 
 ```sh
 MINERU_MODEL_VLM_SERVER_URL=http://127.0.0.1:30000 \
-  uv run --locked mineru-kit parse first.pdf second.pdf -f zip -o /tmp/batch/
+  uv run --project tools/conversion --locked mineru-kit parse first.pdf second.pdf -f zip -o /tmp/batch/
 kill "$server_pid"
 unset MINERU_MODEL_VLM_API_KEY
 ```
