@@ -40,6 +40,9 @@ x86-64 without course submodules. MinerU uses Python 3.13 and the `torch` extra.
 The local vLLM server uses Python 3.11 so it can install a patched setuptools
 version. Each project has its own lockfile and virtual environment.
 
+Run these checks locally to verify the lockfiles and audit dependencies.
+The site build does not install any of the Python projects.
+
 ```sh
 uv lock --check
 uv audit --locked
@@ -48,10 +51,6 @@ uv audit --project tools/conversion --locked
 uv lock --project tools/inference --check
 uv audit --project tools/inference --locked
 ```
-
-CI checks and audits all three projects on pushes to main, pull requests,
-manual runs, and weekly. Audits run independently of link caching and deployment.
-Scheduled runs only audit Python. Building the site installs no Python project.
 
 When upgrading either tool, keep `mineru-vl-utils` compatible across both
 environments. Before committing, test a single PDF and a batch on CUDA.
