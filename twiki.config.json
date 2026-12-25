@@ -16,7 +16,11 @@
       "email": "james@twango.dev"
     },
     "locale": "en_US",
-    "language": "en"
+    "language": "en",
+    "navigation": {
+      "pager": "course",
+      "order": "index"
+    }
   },
   "cloudflare": {
     "name": "wisconsin",
