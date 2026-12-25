@@ -27,7 +27,20 @@ description: "Find due dates, submission instructions and lectures for each assi
 
 Use a [[lecture|lecture table]] for numbered lectures. Preserve other course
 groupings such as weeks or labs. Keep deadlines with the relevant work.
-When replacing a manual directory, retain useful links and heading targets.
+Give a child note its own `section` only if it belongs on the course homepage.
+
+## Folder order
+
+Keep existing Obsidian directories. Tables can pair deadlines with lectures,
+but only lists set the order of the sidebar and Previous/Next links here.
+
+- For a reading list, add `navOrder: links` to `index.md` or `README.md`. Start
+  each top-level bullet or numbered item with a wikilink to a sibling note
+  or a child folder’s index. The first occurrence sets its position.
+- For a list needed only on the site, use `layout: collection` instead. Twiki
+  lists sibling notes and immediate child indexes by `order`, then `number`,
+  then label. Keep useful prose and heading targets. Skip a second list in
+  the body.
 
 ## Access and links
 
