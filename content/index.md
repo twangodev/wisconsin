@@ -13,16 +13,7 @@ Browse at [wisconsin.twango.dev](https://wisconsin.twango.dev), or open `content
 
 ![[course-log#Courses]]
 
-## Development
-
-Run these commands from the repository root. You need read access to the course
-submodules in `content/`.
-
-```sh
-git submodule update --init --recursive
-bun install --frozen-lockfile
-bun run dev
-```
+[Build the site locally](https://github.com/twangodev/wisconsin/blob/main/BUILDING.md)
 
 ---
 

@@ -1,8 +1,7 @@
 # Course homepage
 
-Follow the [[README|general formatting standard]]. The course's `README.md`
-is the starting point for every note. Twiki builds the section list on the site.
-A typical homepage contains only this frontmatter.
+Twiki builds the course menu from section metadata. Use the official course
+title in `README.md` and omit `term` for training without a semester.
 
 ```yaml
 ---
@@ -12,46 +11,31 @@ term: Spring 2026
 ---
 ```
 
-Use the official course title. Leave out `term` for training without a semester.
-Keep any required attribution, license notice, or other mandatory credit visible.
-
 ## Choosing sections
 
-Give each section's destination a short title, a unique positive integer
-`section`, and a one-sentence `description`. Lower numbers appear first.
-Twiki finds marked pages at any depth in the course, including standalone
-notes and nested collection hubs. Readers see descriptions for pages they can
-open. An example homework hub starts like this.
+Give each destination a short title, a unique positive `section` number and
+a one-sentence description. Twiki finds pages at any depth and lists lower
+numbers first. Start with the material students use most.
 
-```markdown
+```yaml
 ---
 title: Homework
 section: 2
-description: "Match each assignment to its lectures, due date, and submission instructions."
+description: "Find due dates, submission instructions and lectures for each assignment."
 ---
-
-# Homework
 ```
 
-Start with the material students return to most often. Use a
-[[lecture|generated lecture table]] for numbered lectures. Keep units, weeks,
-performances, and labs recognizable in courses organized around them. Group
-related assignments under a shared hub. Keep deadlines, readings, and
-instructions next to the items they describe.
+Use a [[lecture|lecture table]] for numbered lectures. Preserve other course
+groupings such as weeks or labs. Keep deadlines with the relevant work.
+When replacing a manual directory, retain useful links and heading targets.
 
 ## Access and links
 
-Course homepages are public. Keep schedules, grades, policies, and personal
-material on the appropriate private pages. The site's locked outlines expose
-titles, headings, and topic tags. Keep personal information out of those
-fields. Move useful links from an older homepage into a section or course
-details before removing its manual directory. Keep existing links and heading
-targets working.
-
-Most courses list only the root `README.md` in `publish.yaml`. Check the
-course's actual policy and preserve reviewed exceptions. Without a policy,
-Twiki keeps the course private. Adding a section leaves access unchanged.
-Check the full view and the public view after changing access.
-
-List each course once in the catalog under its semester, newest semester first.
-Keep training without a semester separate.
+- Keep required attribution and license notices visible. Put schedules,
+  grading, policies and personal material on private pages. Locked outlines
+  still show titles, headings and tags. Keep personal details out of these.
+- Check `publish.yaml`. Most courses publish only the homepage. Without a
+  policy the course stays private. A section number does not grant access.
+  Preserve reviewed exceptions and check both full and public views after changes.
+- List the course once in the catalog under its semester, newest first.
+  List training without a semester separately.

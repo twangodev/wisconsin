@@ -1,22 +1,11 @@
 # Assignments
 
-Follow the [[README|general formatting standard]]. Homework, quizzes, discussion
-worksheets, and written activities use named files in their category directory.
-Use the shared question and answer format when solutions are available.
+File homework, quizzes, worksheets and activities as named notes in their
+category folder. Link each from its hub and connect tasks to relevant lectures.
+Use the [[README#Questions and answers|shared answer format]] for solutions.
 
-Code projects and assignments with a required working directory keep that layout:
+For code projects, preserve the required directory layout, filenames, starter
+code, runnable worksheets and datasets. Put the specification in `README.md`.
+Keep student code, submissions, reflections and solution notes distinct from it.
 
-```text
-p05/
-├── README.md          # assignment specification
-├── notes.md           # optional student notes
-├── assets/            # figures
-└── (required code and data)
-```
-
-- Keep the assignment specification faithful to its requirements. Student code,
-  personal submissions, reflections, and solution notes remain distinct from it.
-- Preserve runnable worksheets, datasets, required filenames, and starter code.
-- Link each assignment from its category hub. Use a numeric `section` on the
-  hub or a standalone project to list it on the [[course-readme|course homepage]].
-  Link to relevant lectures beside the task or concept they explain.
+A category hub or standalone project can be a [[course-readme|course section]].

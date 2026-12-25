@@ -1,57 +1,23 @@
-# Publishing the notes
+# Run the site locally
 
-The publishing engine lives in [twangodev/twiki](https://github.com/twangodev/twiki).
-This repository owns course content, publication policies, site branding, and
-Cloudflare resource configuration in `twiki.config.json`.
+You need Bun 1.4+, Node 22.12+ and read access to the course submodules.
+Run these commands from the repository root.
 
 ```sh
 git submodule update --init --recursive
 bun install --frozen-lockfile
 bun run dev
-bun run check:links
-bun run build
-bun run preview
 ```
 
-Run these commands from the repository root. Use Bun 1.4+ and Node 22.12+, with
-read access to the course submodules. The link check uses Lychee 0.24.2 from
-`PATH` or the `LYCHEE` environment variable. Worksheet previews also need R,
-knitr, and car when verified cached previews are unavailable. Twiki generates
-engine state, build outputs, and caches under `build/twiki/`.
+## Check and publish
 
-`bun run deploy` uploads the existing Cloudflare build using environment-provided
-credentials. GitHub Actions validates content links independently of building and
-deploying the notes; link failures do not block deployment. Engine unit tests and
-type checks belong in `twangodev/twiki`.
-When updating the pinned Twiki dependency, update the builder image in the GitHub
-workflow to match and validate the resulting publication before deploying.
+- `bun run check:links` needs Lychee 0.24.2 on `PATH` or `LYCHEE` set to its executable.
+- `bun run build` builds for Cloudflare. Uncached worksheet previews need R,
+  knitr and car.
+- `bun run preview` serves the build locally.
+- `bun run deploy` uploads the existing build using Cloudflare credentials
+  from the environment.
 
-The content homepage remains `content/index.md`. Commit course edits in their
-submodule before updating this repository's pointer.
-
-## Python projects
-
-Run uv from the repository root. The coursework workspace uses Python 3.13
-and shares `uv.lock` across six CS 544 and CS 639 projects and Ruff. Initialize
-those course submodules before checking or updating the root lockfile.
-
-[PDF conversion](formatting/conversion.md#local-pdf-conversion) runs on Linux
-x86-64 without course submodules. MinerU uses Python 3.13 and the `torch` extra.
-The local vLLM server uses Python 3.11 so it can install a patched setuptools
-version. Each project has its own lockfile and virtual environment.
-
-Run these checks locally to verify the lockfiles and audit dependencies.
-The site build does not install any of the Python projects.
-
-```sh
-uv lock --check
-uv audit --locked
-uv lock --project tools/conversion --check
-uv audit --project tools/conversion --locked
-uv lock --project tools/inference --check
-uv audit --project tools/inference --locked
-```
-
-When upgrading either tool, keep `mineru-vl-utils` compatible across both
-environments. Before committing, test a single PDF and a batch on CUDA.
-Compare equations, tables, and linked figures against the original documents.
+GitHub Actions deploys pushes to `main` independently of the link check.
+When upgrading Twiki, update [the package](package.json) and
+[the builder image](.github/workflows/svelte.yml) together.
