@@ -8,6 +8,7 @@ Commit course changes first, then update the parent pointer.
 - Read the [formatting guide](formatting/README.md) and the relevant content
   guide before writing. Follow the [conversion guide](formatting/conversion.md)
   for binary inputs.
+- Use the [diagram guide](formatting/diagrams.md) for every imported figure.
 - Write Obsidian-compatible Markdown. Keep every note reachable from its course
   README and link related material where it helps.
 - Rewrite or merge notes as needed. Preserve personal work, grades, reflections

@@ -43,14 +43,16 @@ batch on CUDA and compare equations, tables and figures with the originals.
 2. Identify sources by title, author, date or page range using the
    [[README#Frontmatter and notes|shared format]]. Remove filename-only source
    labels and import columns. Mark dates inferred from filenames as estimates.
-3. Keep only referenced figures from the extraction. Fix links, OCR errors,
-   heading levels and code fences. Check that the note is reachable.
-4. Compare the wording, choices, math and diagram relationships against the
-   original. Distinguish source errors from corrections and student work from
-   instructor keys and added solutions. Keep unresolved caveats by the passage.
+3. Check every source figure, including any the extraction missed. Follow the
+   [[diagrams|diagram guide]] to decide what to keep or redraw. Keep only
+   referenced figures from the extraction.
+4. Fix links, OCR errors, headings and code fences. Check that the note is
+   reachable. Compare wording, choices and math with the original. Distinguish
+   source errors from corrections and student work from instructor keys and
+   added solutions. Keep unresolved caveats by the passage.
 5. Review long documents in sections. Record pages checked and remaining
    gaps privately. Retain originals until review is complete.
 
-Delete reviewed source binaries except for files used by course code and
-printable PDFs of existing notes. Keep printable copies beside the Markdown
-and link them with `Printable version: [[cheatsheet.pdf]]`.
+After review, delete unused source binaries. Keep referenced figures, files
+used by course code and printable PDFs of existing notes. Place printable copies
+beside the Markdown and link them with `Printable version: [[cheatsheet.pdf]]`.
