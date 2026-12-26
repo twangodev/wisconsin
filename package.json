@@ -13,6 +13,6 @@
     "deploy": "twiki deploy"
   },
   "devDependencies": {
-    "@twango/twiki": "0.21.0"
+    "@twango/twiki": "0.22.0"
   }
 }
