@@ -10,7 +10,8 @@ Read the relevant guide for [[course-readme|course homepages]], [[lecture|lectur
 - Preserve course order, numbering gaps and required project layouts. Group
   related material under a hub that reflects the course's units, labs or weeks.
 - Keep figures in the nearest `assets/` as `<note>-figNN.<ext>`. Put only shared
-  figures in the course-level `assets/`.
+  figures in the course-level `assets/`. Follow the [[diagrams|diagram guide]]
+  when drawing or replacing a figure.
 - Keep notes reachable from the course homepage. Twiki generates course
   sections and numbered lecture tables from frontmatter.
 
