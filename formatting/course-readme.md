@@ -2,12 +2,16 @@
 
 Twiki builds the course menu from section metadata. Use the official course
 title in `README.md` and omit `term` for training without a semester.
+For local books, link each book’s index in the `books` property so readers
+can open it from Obsidian’s Properties view.
 
 ```yaml
 ---
 title: "CS 571: Building User Interfaces"
 layout: course
 term: Spring 2026
+books:
+  - "[[sp26-cs571/textbook/index|Eloquent JavaScript]]"
 ---
 ```
 
