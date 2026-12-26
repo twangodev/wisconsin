@@ -14,5 +14,8 @@
   },
   "devDependencies": {
     "@twango/twiki": "0.19.0"
+  },
+  "patchedDependencies": {
+    "@twango/twiki@0.19.0": "patches/twiki-0.19.0.patch"
   }
 }

@@ -21,3 +21,5 @@ bun run dev
 GitHub Actions deploys pushes to `main` independently of the link check.
 When upgrading Twiki, update [the package](package.json) and
 [the builder image](.github/workflows/svelte.yml) together.
+Remove the [Bun patch](patches/twiki-0.19.0.patch) and its `patchedDependencies`
+entry once the release includes ordered license notices (Twiki `f472043`).

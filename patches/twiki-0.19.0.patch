@@ -1,0 +1,29 @@
+diff --git a/site/tooling/lib/publishing.ts b/site/tooling/lib/publishing.ts
+index a7f0077..0b99a13 100644
+--- a/site/tooling/lib/publishing.ts
++++ b/site/tooling/lib/publishing.ts
+@@ -23 +23 @@ export interface PublishPolicy {
+-	license?: LicensePolicy;
++	licenses: LicensePolicy[];
+@@ -81,0 +82,5 @@ function parseLicense(value: unknown): LicensePolicy {
++function parseLicenses(value: unknown): LicensePolicy[] {
++	if (value === undefined) return [];
++	return (Array.isArray(value) ? value : [value]).map(parseLicense);
++}
++
+@@ -96 +101 @@ export function parsePublishPolicy(source: string): PublishPolicy {
+-		...(Object.hasOwn(value, 'license') ? { license: parseLicense(value.license) } : {})
++		licenses: parseLicenses(value.license)
+@@ -212,6 +217,6 @@ export function courseLicenseResolver(repo: string, project = resolveProject(pro
+-		const license = policies.get(directory)?.license;
+-		if (
+-			license &&
+-			(!license.include || license.include.some((pattern) => path.posix.matchesGlob(file, pattern)))
+-		)
+-			return license.notice;
++		return policies
++			.get(directory)
++			?.licenses.find(
++				({ include }) =>
++					!include || include.some((pattern) => path.posix.matchesGlob(file, pattern))
++			)?.notice;
