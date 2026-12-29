@@ -39,8 +39,13 @@ Give a child note its own `section` only if it belongs on the course homepage.
 
 Set `logo` to a [Lucide icon name](https://lucide.dev/icons/) on the course
 homepage and each page listed there through `section`. Reuse the course icon
-when the same course runs again. Leave individual notes without a section
-number unmarked. Twiki hides the page icon when a reader lacks access.
+when the same course runs again. Twiki hides the page icon when a reader
+lacks access.
+
+When the sections in a first-level folder share an icon, give its `index.md`
+or project `README.md` the same `logo`. Omit `section` if the homepage already
+links to the children. Leave individual notes and assignment folders unmarked
+unless they are course sections.
 
 Use consistent icons across courses.
 
