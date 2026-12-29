@@ -1,3 +1,8 @@
+---
+layout: catalog
+description: UW–Madison course notes, assignments, and study guides organized by semester.
+---
+
 # wisconsin
 
 <div class="badges">
@@ -6,15 +11,13 @@
     <img src="https://img.shields.io/github/license/twangodev/wisconsin" alt="GitHub License" height="20">
 </div>
 
-My course notes, assignments, and study guides from UW–Madison. By [James](https://twango.dev).
+My course notes, assignments, and study guides from UW–Madison.
+This is a personal project by [James](https://twango.dev), unaffiliated with the university.
 
 <!-- check-links-ignore-next-line -->
-Browse at [wisconsin.twango.dev](https://wisconsin.twango.dev), or open `content/` in Obsidian.
+Browse at [wisconsin.twango.dev](https://wisconsin.twango.dev), open `content/` in Obsidian, or
+[build the site locally](https://github.com/twangodev/wisconsin/blob/main/BUILDING.md).
 
-![[course-log#Courses]]
+## Courses
 
-[Build the site locally](https://github.com/twangodev/wisconsin/blob/main/BUILDING.md)
-
----
-
-Personal project, not affiliated with UW–Madison.
+See the [[course-log#Courses|course log]] for full titles, cross-listings, and training records.

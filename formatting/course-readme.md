@@ -54,5 +54,7 @@ but only lists set the order of the sidebar and Previous/Next links here.
 - Check `publish.yaml`. Most courses publish only the homepage. Without a
   policy the course stays private. A section number does not grant access.
   Preserve reviewed exceptions and check both full and public views after changes.
-- List the course once in the catalog under its semester, newest first.
-  List training without a semester separately.
+- Twiki groups the homepage catalog by semester using folder prefixes such
+  as `fa26-` and `sp26-`. Folders without a semester appear under Training.
+- Add each course once to `content/course-log.md` for Obsidian. Keep semesters
+  newest first, include full titles and cross-listings, and list training last.

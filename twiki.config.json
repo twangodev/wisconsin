@@ -19,7 +19,11 @@
     "language": "en",
     "navigation": {
       "pager": "course",
-      "order": "index"
+      "order": "index",
+      "grouping": {
+        "mode": "semester",
+        "fallback": "Training"
+      }
     }
   },
   "cloudflare": {
