@@ -9,6 +9,7 @@ Use `lectures/index.md` for the [[course-readme|course section]].
 ```yaml
 ---
 title: Lectures
+logo: presentation
 layout: lectures
 section: 1
 description: "Explore web, mobile and voice interfaces."

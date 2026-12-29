@@ -8,6 +8,7 @@ can open it from Obsidian’s Properties view.
 ```yaml
 ---
 title: "CS 571: Building User Interfaces"
+logo: panels-top-left
 layout: course
 term: Spring 2026
 books:
@@ -24,6 +25,7 @@ numbers first. Start with the material students use most.
 ```yaml
 ---
 title: Homework
+logo: clipboard-list
 section: 2
 description: "Find due dates, submission instructions and lectures for each assignment."
 ---
@@ -32,6 +34,28 @@ description: "Find due dates, submission instructions and lectures for each assi
 Use a [[lecture|lecture table]] for numbered lectures. Preserve other course
 groupings such as weeks or labs. Keep deadlines with the relevant work.
 Give a child note its own `section` only if it belongs on the course homepage.
+
+## Course and section icons
+
+Set `logo` to a [Lucide icon name](https://lucide.dev/icons/) on the course
+homepage and each page listed there through `section`. Reuse the course icon
+when the same course runs again. Leave individual notes without a section
+number unmarked. Twiki hides the page icon when a reader lacks access.
+
+Use consistent icons across courses.
+
+| Section | Icon |
+| --- | --- |
+| Lectures | `presentation` |
+| Homework and assignments | `clipboard-list` |
+| Discussions | `messages-square` |
+| Projects | `folder-kanban` |
+| Quizzes | `list-checks` |
+| Exams | `file-check` |
+| Textbooks and readings | `book-open` |
+| Textbook collections | `library` |
+| Study guides | `notebook-tabs` |
+| Syllabus and course details | `info` |
 
 ## Folder order
 
