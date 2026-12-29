@@ -44,7 +44,8 @@ jobs:
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-24.04
     container: &builder ghcr.io/twangodev/twiki-builder:v0.23.1
-    timeout-minutes: 40
+    # A cold build renders more than 2,000 TikZ diagrams before packaging the site.
+    timeout-minutes: &build-timeout 120
     steps:
       - &parallel-checkout
         run: git config --global submodule.fetchJobs 8
@@ -88,7 +89,7 @@ jobs:
     concurrency: *build-concurrency
     runs-on: ubuntu-24.04
     container: *builder
-    timeout-minutes: 40
+    timeout-minutes: *build-timeout
     environment: production
     steps:
       - *parallel-checkout
